@@ -1,6 +1,6 @@
 # Skills do Emil Kowalski
 
-As 20 skills desta coleção ficam em `skills/<nome>/`, no mesmo nível das outras:
+As 20 skills desta coleção ficam em `.claude/skills/<nome>/`, no mesmo nível das outras:
 animate, animate-expo, animation-performance, animation-vocabulary, apple-design,
 ask-emil, ask-sonner, break-ui, choreograph, emil-design-eng,
 find-animation-opportunities, gestures, improve-animations, learn-taste,
