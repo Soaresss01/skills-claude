@@ -75,8 +75,9 @@ baixar navegador, aponte `executablePath` para
   cliente (TTF/OTF) com o `TTFLoader` dos addons, que precisa do pacote `opentype.js`, ou
   baixe as fontes de exemplo do GitHub:
   `https://raw.githubusercontent.com/mrdoob/three.js/r187/examples/fonts/helvetiker_bold.typeface.json`.
-- No HyperFrames (testado em 7 dez. 2026: texto 3D metálico com bloom, 1080x1920, cerca de
-  0,5 s por quadro):
+- No HyperFrames (testado em 7 dez. 2026, 1080x1920): texto 3D simples com bloom leva cerca
+  de 0,5 s por quadro; uma cena completa, com sombras, bloom e faíscas, cerca de 1,2 s por
+  quadro (o filme de 20 s da FORJA levou 12 min). Conte com isso ao planejar:
   - Desenhe a cena no evento `hf-seek` (veja `runtimes.md` da skill `hyperframes`).
   - O carregamento pesado entra como promessa com nome:
     `window.__hf.buildReady["cena"] = promessa`.
