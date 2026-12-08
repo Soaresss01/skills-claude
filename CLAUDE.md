@@ -20,10 +20,12 @@ trabalho (`CLAUDE.md`) e a organização das pastas.
 - `biblioteca/`: skills de terceiros que não ficam na lista, para ela não lotar. Elas são
   lidas pelos índices. O `README.md` de lá diz a origem, o commit e a licença de cada uma.
 - `ferramentas/`:
-  - `ambiente.sh`: prepara a sessão; rodar no começo de cada conversa.
+  - `ambiente.sh`: prepara a sessão; rodar no começo de cada conversa. Traz a função
+    `preparar_blender`, que instala o Blender 5.3 como módulo Python para render 3D em Cycles.
   - `locucao.py`: voz em português com o Kokoro.
 - `biblioteca/_adaptadores/transcrever_local.py`: legenda local com faster-whisper.
-- `referencias/`: vídeos de referência de motion e a origem de cada coleção de skills.
+- `referencias/`: vídeos de referência de motion, a análise deles (`ANALISE.md`: leia antes
+  de criar) e a origem de cada coleção de skills.
 
 ## Regras para mexer aqui
 

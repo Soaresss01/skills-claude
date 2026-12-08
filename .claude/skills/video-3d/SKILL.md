@@ -13,6 +13,28 @@ directory" desta skill, a raiz é `../../..` (nesta máquina costuma ser
 `/home/user/skills-claude`). Para usar uma, leia o `SKILL.md` dela inteiro e siga como se ela
 tivesse sido chamada. Caminhos relativos dentro dela partem da pasta dela.
 
+## Qual caminho usar
+
+- **Render de produto com cara de estúdio (o padrão para cliente):** Blender 5.3 em Cycles,
+  como módulo Python. Luz de área, reflexo anisotrópico, profundidade de campo e borrão de
+  movimento de verdade. Rode `preparar_blender` (de `ferramentas/ambiente.sh`) e use
+  `$BLENDER_PY`. Os quadros saem em PNG e o ffmpeg junta num MP4 que entra no HyperFrames
+  como `<video>`, com tipografia e interface por cima.
+  - Exemplo completo: `Projetos-de-Video/repertorio/forja-academia/marca/3d/kit.py` (peças
+    feitas por torno, materiais, coroa de luz, câmera com chaves por quadro) e
+    `2026-12-07-manifesto/projeto/blender/` (`planos.py`, `rastreio.py` para prender
+    elementos 2D ao 3D, `codificar.sh` com bloom em RGB).
+  - Tempo medido aqui, 4 núcleos: cerca de 11 s por quadro em 1080x1920, com 12 amostras,
+    limiar adaptativo de 0,05 e o redutor OIDN. Um filme de 20 s leva umas 2 h: faça a
+    prévia em 270x480 (1 s por quadro, 1 a cada 3 quadros), aprove, e deixe o final rodando
+    em segundo plano enquanto monta a composição.
+  - Erros já vistos: `import bpy` antes de `import bmesh`; o nó Mix repete os nomes A e B
+    (pegue o soquete pelo `identifier`, como `A_Color`); bloom com `blend` do ffmpeg precisa
+    de `format=gbrp` antes, senão a soma acontece em YUV e a imagem fica roxa.
+- **3D leve dentro da página (three.js no HyperFrames):** texto 3D, partículas, logo girando,
+  formas simples. Por software, a qualidade de material e luz é limitada: não use para o
+  produto principal do vídeo.
+
 ## Referência completa
 
 - Skill `threejs` (já na lista): código-fonte, documentação e 620 exemplos oficiais do three.js
